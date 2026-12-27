@@ -1,0 +1,22 @@
+{
+  "numTotalTestSuites": 1,
+  "numTotalTests": 1,
+  "success": true,
+  "snapshot": {"added": 0, "didUpdate": false, "failure": false, "filesAdded": 0, "filesRemoved": 0, "filesRemovedList": [], "filesUnmatched": 0, "filesUpdated": 0, "matched": 0, "total": 0, "unchecked": 0, "uncheckedKeysByFile": [], "unmatched": 0, "updated": 0},
+  "testResults": [
+    {
+      "name": "src/orders/orders.test.ts",
+      "status": "passed",
+      "assertionResults": [
+        {
+          "ancestorTitles": ["Orders boundaries"],
+          "fullName": "Orders boundaries are covered",
+          "status": "passed",
+          "title": "are covered",
+          "duration": 1,
+          "failureMessages": []
+        }
+      ]
+    }
+  ]
+}

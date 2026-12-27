@@ -1,0 +1,28 @@
+{
+  "numTotalTestSuites": 1,
+  "numTotalTests": 2,
+  "success": true,
+  "testResults": [
+    {
+      "name": "src/orders/orders.test.ts",
+      "status": "passed",
+      "assertionResults": [
+        {
+          "ancestorTitles": ["Orders boundaries"],
+          "fullName": "Orders boundaries are covered",
+          "status": "passed",
+          "title": "are covered",
+          "duration": 2,
+          "failureMessages": []
+        },
+        {
+          "ancestorTitles": [],
+          "fullName": "legacy root test",
+          "status": "pending",
+          "title": "legacy root test",
+          "failureMessages": []
+        }
+      ]
+    }
+  ]
+}

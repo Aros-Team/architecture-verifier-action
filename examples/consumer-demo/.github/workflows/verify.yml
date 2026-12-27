@@ -1,0 +1,32 @@
+name: Architecture verification
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out consumer repository
+        uses: actions/checkout@v4
+
+      - name: Run tests and write a JUnit report
+        run: |
+          pip install pytest
+          pytest --junitxml=reports/pytest.xml
+
+      - name: Verify architecture
+        uses: Aros-Team/architecture-verifier-action@v0.1.0 # replace with the published tag/SHA
+        with:
+          architecture-repository: your-org/architecture-template
+          architecture-ref: v0.1.0
+          scope: all
+          test-reports: reports/pytest.xml
+          test-framework: auto
+          fail-on: error
+          report-dir: architecture-report

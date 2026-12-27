@@ -1,0 +1,70 @@
+name: Architecture Verifier
+description: Verify consumer code, tests, Terraform and ADRs against an architecture-as-code repository.
+author: Aros Team
+
+branding:
+  icon: shield
+  color: blue
+
+inputs:
+  architecture-repository:
+    description: Architecture repository in owner/repo form (downloaded as a tarball, never executed).
+    required: true
+  architecture-ref:
+    description: Git ref (tag, branch or commit) of the architecture repository.
+    required: false
+    default: main
+  token:
+    description: Optional token with read access to a private architecture repository (defaults to GITHUB_TOKEN).
+    required: false
+    default: ""
+  scope:
+    description: Verification scope label; map labels to path filters in config-file (default all).
+    required: false
+    default: all
+  config-file:
+    description: Optional consumer config YAML with scope include/exclude filters.
+    required: false
+    default: ""
+  test-reports:
+    description: Newline- or comma-separated test report paths/globs (pytest JUnit XML, Jest/Vitest JSON, generic JUnit XML).
+    required: false
+    default: ""
+  test-report:
+    description: Single test report path (alias added to test-reports).
+    required: false
+    default: ""
+  test-framework:
+    description: Test report framework (auto, pytest, jest, vitest or junit).
+    required: false
+    default: auto
+  fail-on:
+    description: Gate threshold for exit code 1 (error, warning or none).
+    required: false
+    default: error
+  report-format:
+    description: Report formats to write (both, json or markdown).
+    required: false
+    default: both
+  report-dir:
+    description: Directory (relative to the workspace) where reports are written.
+    required: false
+    default: architecture-report
+
+outputs:
+  result:
+    description: Overall outcome (pass, fail or error).
+  errors:
+    description: Count of error-severity FAIL results plus error-severity diagnostics.
+  warnings:
+    description: Count of warning/info FAIL results, WARNING results and warning diagnostics.
+  report-path:
+    description: Workspace-relative path to the Markdown report (or JSON report if Markdown was not requested).
+  report-json:
+    description: Workspace-relative path to the JSON report (empty if not generated).
+  report-markdown:
+    description: Workspace-relative path to the Markdown report (empty if not generated).
+
+runs:
+  using: docker
+  image: Dockerfile

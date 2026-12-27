@@ -1,0 +1,4 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="orders" tests="1" failures="0" errors="0">
+  <testcase name="orders_boundaries_are_covered" classname="app::tests" time="0.001" />
+</testsuite>

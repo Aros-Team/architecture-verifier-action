@@ -1,0 +1,105 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://aros-team.github.io/architecture-verifier-action/schemas/report.schema.json",
+  "title": "Architecture verifier report",
+  "type": "object",
+  "required": ["schema_version", "generated_at", "architecture", "target", "summary", "results", "diagnostics"],
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": {"const": "1.0"},
+    "generated_at": {"type": "string", "minLength": 1},
+    "architecture": {
+      "type": "object",
+      "required": ["repository", "ref", "spec_version", "path"],
+      "additionalProperties": false,
+      "properties": {
+        "repository": {"type": ["string", "null"]},
+        "ref": {"type": ["string", "null"]},
+        "spec_version": {"type": ["string", "null"]},
+        "path": {"type": ["string", "null"]}
+      }
+    },
+    "target": {
+      "type": "object",
+      "required": ["path", "scope"],
+      "additionalProperties": false,
+      "properties": {
+        "path": {"type": "string"},
+        "scope": {"type": "string"}
+      }
+    },
+    "summary": {
+      "type": "object",
+      "required": ["overall", "counts", "diagnostics"],
+      "additionalProperties": false,
+      "properties": {
+        "overall": {"enum": ["pass", "fail", "warning", "error"]},
+        "counts": {
+          "type": "object",
+          "required": ["PASS", "FAIL", "WARNING", "NOT_VERIFIABLE", "SKIPPED"],
+          "additionalProperties": false,
+          "properties": {
+            "PASS": {"type": "integer", "minimum": 0},
+            "FAIL": {"type": "integer", "minimum": 0},
+            "WARNING": {"type": "integer", "minimum": 0},
+            "NOT_VERIFIABLE": {"type": "integer", "minimum": 0},
+            "SKIPPED": {"type": "integer", "minimum": 0}
+          }
+        },
+        "diagnostics": {
+          "type": "object",
+          "required": ["error", "warning"],
+          "additionalProperties": false,
+          "properties": {
+            "error": {"type": "integer", "minimum": 0},
+            "warning": {"type": "integer", "minimum": 0}
+          }
+        }
+      }
+    },
+    "results": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["rule_id", "title", "status", "severity", "source", "resource", "evidence", "message"],
+        "additionalProperties": false,
+        "properties": {
+          "rule_id": {"type": "string", "minLength": 1},
+          "title": {"type": "string", "minLength": 1},
+          "status": {"enum": ["PASS", "FAIL", "WARNING", "NOT_VERIFIABLE", "SKIPPED"]},
+          "severity": {"enum": ["error", "warning", "info"]},
+          "source": {"type": "string", "minLength": 1},
+          "resource": {"$ref": "#/$defs/resource"},
+          "evidence": {"type": "object"},
+          "message": {"type": "string"},
+          "recommendation": {"type": "string"}
+        }
+      }
+    },
+    "diagnostics": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["code", "severity", "message", "resource", "evidence"],
+        "additionalProperties": false,
+        "properties": {
+          "code": {"type": "string", "minLength": 1},
+          "severity": {"enum": ["error", "warning", "info"]},
+          "message": {"type": "string", "minLength": 1},
+          "resource": {"$ref": "#/$defs/resource"},
+          "evidence": {"type": "object"}
+        }
+      }
+    }
+  },
+  "$defs": {
+    "resource": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "path": {"type": "string"},
+        "line": {"type": "integer", "minimum": 1}
+      }
+    }
+  }
+}
