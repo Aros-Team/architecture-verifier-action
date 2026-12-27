@@ -51,6 +51,10 @@ jobs:
 
   container:
     runs-on: ubuntu-latest
+    # GHCR publication depends on organization package permissions; the
+    # Python/source release assets are published by the `package` job above
+    # and are not blocked if this optional job is denied by the registry.
+    continue-on-error: true
     permissions:
       contents: read
       packages: write

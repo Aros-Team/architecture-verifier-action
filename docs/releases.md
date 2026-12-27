@@ -80,9 +80,12 @@ gh workflow run release-artifact.yml --repo Aros-Team/architecture-verifier-acti
 
 The release page then contains `architecture_verifier-<version>-py3-none-any.whl`,
 the sdist, `architecture-verifier-action-<tag>.tar.gz`, and the container image
-is available in GHCR. The Action itself continues to use `action.yml` +
-`Dockerfile` so consumers do not need registry credentials to use it; the
-published artifacts provide a reproducible, auditable distribution.
+is available in GHCR when organization package permissions allow it. The
+container job is marked `continue-on-error: true` so the Python/source release
+assets still publish if GHCR denies package creation. The Action itself
+continues to use `action.yml` + `Dockerfile` so consumers do not need registry
+credentials to use it; the published artifacts provide a reproducible,
+auditable distribution.
 
 ## Action pinning
 
