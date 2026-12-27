@@ -60,10 +60,10 @@ jobs:
       - name: Run tests
         run: pytest --junitxml=reports/pytest.xml
       - name: Verify architecture
-        uses: Aros-Team/architecture-verifier-action@v0.1.0 # pin a tag or commit SHA
+        uses: Aros-Team/architecture-verifier-action@v0.2.0 # pin a tag or commit SHA
         with:
           architecture-repository: your-org/architecture-template
-          architecture-ref: v0.1.0
+          architecture-ref: v0.2.0
           test-reports: reports/pytest.xml
           test-framework: auto
           fail-on: error

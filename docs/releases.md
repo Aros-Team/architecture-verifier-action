@@ -2,10 +2,10 @@
 
 ## Versioning
 
-- Current version: `0.1.0`.
+- Current version: `0.2.0`.
 - Sources kept in sync:
   - `version.txt` (root, used by Release Please `simple` release type)
-  - `.release-please-manifest.json` (`{".": "0.1.0"}`)
+  - `.release-please-manifest.json` (`{".": "0.2.0"}`)
   - `release-please-config.json` (`package-name: architecture-verifier-action`,
     `bump-minor-pre-major: true`, generic `extra-files` for `pyproject.toml`
     and `src/architecture_verifier/__init__.py`, marked with
@@ -57,10 +57,38 @@ acceptance scenarios, CLI end-to-end runs against `examples/consumer-demo`,
 and Action entrypoint integration against a local HTTP tarball server
 (including a subprocess run).
 
+## Release artifacts workflow
+
+`.github/workflows/release-artifact.yml` runs on `release: [published]` and
+`workflow_dispatch` with a `tag` input. It has two independent jobs:
+
+- `package` (`contents: write`): builds the Python wheel/sdist with `python -m
+  build`, creates a source tarball with `git archive`, and uploads all files
+  to the GitHub Release with `gh release upload --clobber`.
+- `container` (`contents: read`, `packages: write`): builds the Action image
+  and pushes it to GitHub Container Registry as
+  `ghcr.io/aros-team/architecture-verifier-action:<tag>` and `:latest`
+  (stable tags only).
+
+Because the default `GITHUB_TOKEN` release event has the usual workflow
+trigger caveat, you can publish the artifacts for an existing release manually:
+
+```bash
+gh workflow run release-artifact.yml --repo Aros-Team/architecture-verifier-action \
+  -f tag=v0.2.0
+```
+
+The release page then contains `architecture_verifier-<version>-py3-none-any.whl`,
+the sdist, `architecture-verifier-action-<tag>.tar.gz`, and the container image
+is available in GHCR. The Action itself continues to use `action.yml` +
+`Dockerfile` so consumers do not need registry credentials to use it; the
+published artifacts provide a reproducible, auditable distribution.
+
 ## Action pinning
 
 Consumers should pin `uses: Aros-Team/architecture-verifier-action@vX.Y.Z`
 (or a full commit SHA for maximum immutability). The Docker Action is built
-from the `Dockerfile` at the referenced ref; no prebuilt registry image is
-required. Update `architecture-ref` independently to the architecture
-repository release tag you want to enforce.
+from the `Dockerfile` at the referenced ref; publishing the GHCR image is an
+additional release artifact, not a requirement for consumers. Update
+`architecture-ref` independently to the architecture repository release tag
+you want to enforce.

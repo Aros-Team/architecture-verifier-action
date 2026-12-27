@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 import json
+import re
 import shutil
 import tomllib
 from pathlib import Path
@@ -153,7 +154,7 @@ def test_action_yml_matches_contract_interface() -> None:
 
 def test_release_please_and_ci_files_are_consistent() -> None:
     version = (REPO_ROOT / "version.txt").read_text(encoding="utf-8").strip()
-    assert version == "0.1.0"
+    assert re.fullmatch(r"\d+\.\d+\.\d+", version)
     assert version == __version__
     manifest: Any = json.loads((REPO_ROOT / ".release-please-manifest.json").read_text(encoding="utf-8"))
     assert manifest == {".": version}

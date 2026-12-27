@@ -74,10 +74,10 @@ jobs:
       - name: Run tests
         run: pytest --junitxml=reports/pytest.xml
       - name: Verify architecture
-        uses: Aros-Team/architecture-verifier-action@v0.1.0 # pin tag/SHA
+        uses: Aros-Team/architecture-verifier-action@v0.2.0 # pin tag/SHA
         with:
           architecture-repository: your-org/architecture-template
-          architecture-ref: v0.1.0
+          architecture-ref: v0.2.0
           test-reports: reports/pytest.xml
           fail-on: error
           report-dir: architecture-report
@@ -108,10 +108,10 @@ jobs:
         with:
           name: test-reports
           path: reports/
-      - uses: Aros-Team/architecture-verifier-action@v0.1.0
+      - uses: Aros-Team/architecture-verifier-action@v0.2.0
         with:
           architecture-repository: your-org/architecture-template
-          architecture-ref: v0.1.0
+          architecture-ref: v0.2.0
           test-reports: reports/**
           report-dir: architecture-report
 ```
