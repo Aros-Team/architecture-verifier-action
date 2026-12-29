@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "architecture-verifier-action"
-version = "0.2.0"  # x-release-please-version
+version = "0.2.1"  # x-release-please-version
 description = "Static verifier for architecture-as-code repositories and their consumer code"
 requires-python = ">=3.11"
 dependencies = [
